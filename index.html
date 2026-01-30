@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WealthClimb - Finance & Investment Learning Game</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Preloader -->
+    <div id="preloader">
+        <div class="loader-content">
+            <div class="coin-stack">
+                <div class="coin"></div>
+                <div class="coin"></div>
+                <div class="coin"></div>
+            </div>
+            <h2>WealthClimb</h2>
+            <p>Loading your financial journey...</p>
+        </div>
+    </div>
+
+    <!-- Main Menu -->
+    <div id="main-menu" class="screen">
+        <div class="menu-background">
+            <div class="floating-icons">
+                <span class="icon">$</span>
+                <span class="icon">%</span>
+                <span class="icon">&#x1F4C8;</span>
+                <span class="icon">&#x1F4B0;</span>
+                <span class="icon">&#x1F3E6;</span>
+                <span class="icon">&#x1F4B3;</span>
+            </div>
+        </div>
+        <div class="menu-content">
+            <div class="logo-container">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 100 100" class="logo-svg">
+                        <defs>
+                            <linearGradient id="goldGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#FFD700"/>
+                                <stop offset="50%" style="stop-color:#FFA500"/>
+                                <stop offset="100%" style="stop-color:#FFD700"/>
+                            </linearGradient>
+                        </defs>
+                        <path d="M50 5 L60 35 L95 35 L67 55 L78 90 L50 70 L22 90 L33 55 L5 35 L40 35 Z" fill="url(#goldGradient)"/>
+                    </svg>
+                </div>
+                <h1 class="game-title">WealthClimb</h1>
+                <p class="tagline">Master Finance Through Play</p>
+            </div>
+            
+            <div class="menu-buttons">
+                <button class="btn btn-primary" onclick="showScreen('player-setup')">
+                    <span class="btn-icon">&#x1F3AE;</span>
+                    Start Game
+                </button>
+                <button class="btn btn-secondary" onclick="showScreen('how-to-play')">
+                    <span class="btn-icon">&#x1F4D6;</span>
+                    How to Play
+                </button>
+                <button class="btn btn-secondary" onclick="showScreen('learning-center')">
+                    <span class="btn-icon">&#x1F393;</span>
+                    Learning Center
+                </button>
+                <button class="btn btn-secondary" onclick="showScreen('leaderboard')">
+                    <span class="btn-icon">&#x1F3C6;</span>
+                    Leaderboard
+                </button>
+            </div>
+            
+            <div class="menu-footer">
+                <p>Learn investing, budgeting, and financial literacy while having fun!</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Player Setup -->
+    <div id="player-setup" class="screen hidden">
+        <div class="setup-container">
+            <button class="back-btn" onclick="showScreen('main-menu')">&#x2190; Back</button>
+            <h2>Player Setup</h2>
+            
+            <div class="setup-section">
+                <h3>Number of Players</h3>
+                <div class="player-count-selector">
+                    <button class="count-btn active" data-count="1">1 Player</button>
+                    <button class="count-btn" data-count="2">2 Players</button>
+                    <button class="count-btn" data-count="3">3 Players</button>
+                    <button class="count-btn" data-count="4">4 Players</button>
+                </div>
+            </div>
+
+            <div class="setup-section">
+                <h3>Difficulty Level</h3>
+                <div class="difficulty-selector">
+                    <button class="diff-btn" data-diff="beginner">
+                        <span class="diff-icon">&#x1F331;</span>
+                        <span class="diff-name">Beginner</span>
+                        <span class="diff-desc">Basic finance concepts</span>
+                    </button>
+                    <button class="diff-btn active" data-diff="intermediate">
+                        <span class="diff-icon">&#x1F4C8;</span>
+                        <span class="diff-name">Intermediate</span>
+                        <span class="diff-desc">Investment strategies</span>
+                    </button>
+                    <button class="diff-btn" data-diff="expert">
+                        <span class="diff-icon">&#x1F3C6;</span>
+                        <span class="diff-name">Expert</span>
+                        <span class="diff-desc">Advanced portfolio management</span>
+                    </button>
+                </div>
+            </div>
+
+            <div id="player-names-section" class="setup-section">
+                <h3>Player Details</h3>
+                <div id="player-inputs">
+                    <!-- Generated dynamically -->
+                </div>
+            </div>
+
+            <button class="btn btn-primary btn-large" onclick="startGame()">
+                <span class="btn-icon">&#x1F680;</span>
+                Begin Your Financial Journey
+            </button>
+        </div>
+    </div>
+
+    <!-- How to Play -->
+    <div id="how-to-play" class="screen hidden">
+        <div class="info-container">
+            <button class="back-btn" onclick="showScreen('main-menu')">&#x2190; Back</button>
+            <h2>How to Play WealthClimb</h2>
+            
+            <div class="rules-grid">
+                <div class="rule-card">
+                    <div class="rule-number">1</div>
+                    <h3>Roll the Dice</h3>
+                    <p>Click the dice to roll and move your token across the board. Your goal is to reach square 100 - Financial Freedom!</p>
+                </div>
+                <div class="rule-card">
+                    <div class="rule-number">2</div>
+                    <h3>Climb the Ladders &#x1F4C8;</h3>
+                    <p>Ladders represent smart financial decisions like investing early, diversification, and compound interest. Land on one to boost your progress!</p>
+                </div>
+                <div class="rule-card">
+                    <div class="rule-number">3</div>
+                    <h3>Avoid the Snakes &#x1F40D;</h3>
+                    <p>Snakes represent poor financial choices like high-interest debt, impulse buying, and market timing. They'll set you back!</p>
+                </div>
+                <div class="rule-card">
+                    <div class="rule-number">4</div>
+                    <h3>Answer Questions &#x1F4A1;</h3>
+                    <p>Land on special squares to face finance questions. Correct answers give you bonus moves or protect you from snakes!</p>
+                </div>
+                <div class="rule-card">
+                    <div class="rule-number">5</div>
+                    <h3>Collect Wealth &#x1F4B0;</h3>
+                    <p>Earn virtual money for correct answers and smart moves. Track your portfolio value as you climb!</p>
+                </div>
+                <div class="rule-card">
+                    <div class="rule-number">6</div>
+                    <h3>Reach Financial Freedom &#x1F3C6;</h3>
+                    <p>The first player to reach square 100 achieves Financial Freedom and wins! Learn real investing concepts along the way.</p>
+                </div>
+            </div>
+
+            <div class="legend-section">
+                <h3>Board Legend</h3>
+                <div class="legend-items">
+                    <div class="legend-item">
+                        <span class="legend-icon ladder">&#x2191;</span>
+                        <span>Ladder - Good financial decision</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-icon snake">&#x2193;</span>
+                        <span>Snake - Poor financial decision</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-icon quiz">?</span>
+                        <span>Quiz Square - Test your knowledge</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-icon bonus">$</span>
+                        <span>Bonus Square - Earn extra wealth</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Learning Center -->
+    <div id="learning-center" class="screen hidden">
+        <div class="info-container">
+            <button class="back-btn" onclick="showScreen('main-menu')">&#x2190; Back</button>
+            <h2>Financial Learning Center</h2>
+            
+            <div class="topics-grid">
+                <div class="topic-card" onclick="showTopic('budgeting')">
+                    <div class="topic-icon">&#x1F4B5;</div>
+                    <h3>Budgeting Basics</h3>
+                    <p>Learn the 50/30/20 rule and master your monthly finances</p>
+                </div>
+                <div class="topic-card" onclick="showTopic('investing')">
+                    <div class="topic-icon">&#x1F4C8;</div>
+                    <h3>Investing 101</h3>
+                    <p>Stocks, bonds, ETFs, and building your first portfolio</p>
+                </div>
+                <div class="topic-card" onclick="showTopic('compound')">
+                    <div class="topic-icon">&#x1F4B0;</div>
+                    <h3>Compound Interest</h3>
+                    <p>The 8th wonder of the world - make your money work for you</p>
+                </div>
+                <div class="topic-card" onclick="showTopic('retirement')">
+                    <div class="topic-icon">&#x1F3D6;</div>
+                    <h3>Retirement Planning</h3>
+                    <p>401(k), IRA, and planning for your future</p>
+                </div>
+                <div class="topic-card" onclick="showTopic('debt')">
+                    <div class="topic-icon">&#x1F4B3;</div>
+                    <h3>Debt Management</h3>
+                    <p>Good debt vs bad debt and strategies to become debt-free</p>
+                </div>
+                <div class="topic-card" onclick="showTopic('risk')">
+                    <div class="topic-icon">&#x2696;</div>
+                    <h3>Risk & Diversification</h3>
+                    <p>Don't put all your eggs in one basket</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Topic Detail Modal -->
+    <div id="topic-modal" class="modal hidden">
+        <div class="modal-content topic-detail">
+            <button class="close-btn" onclick="closeTopicModal()">&times;</button>
+            <div id="topic-content">
+                <!-- Populated dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Leaderboard -->
+    <div id="leaderboard" class="screen hidden">
+        <div class="info-container">
+            <button class="back-btn" onclick="showScreen('main-menu')">&#x2190; Back</button>
+            <h2>&#x1F3C6; Hall of Financial Fame</h2>
+            
+            <div class="leaderboard-container">
+                <table class="leaderboard-table">
+                    <thead>
+                        <tr>
+                            <th>Rank</th>
+                            <th>Player</th>
+                            <th>Portfolio Value</th>
+                            <th>Questions Correct</th>
+                            <th>Games Won</th>
+                        </tr>
+                    </thead>
+                    <tbody id="leaderboard-body">
+                        <!-- Populated from localStorage -->
+                    </tbody>
+                </table>
+                <p class="empty-leaderboard" id="empty-leaderboard">No records yet. Be the first to achieve Financial Freedom!</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Game Screen -->
+    <div id="game-screen" class="screen hidden">
+        <div class="game-layout">
+            <!-- Left Panel - Player Info -->
+            <div class="game-panel left-panel">
+                <div class="panel-header">
+                    <h3>&#x1F4CA; Players</h3>
+                </div>
+                <div id="players-panel">
+                    <!-- Generated dynamically -->
+                </div>
+                <div class="game-stats">
+                    <div class="stat-item">
+                        <span class="stat-label">Turn</span>
+                        <span class="stat-value" id="turn-counter">1</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Questions</span>
+                        <span class="stat-value" id="questions-answered">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Center - Game Board -->
+            <div class="game-center">
+                <div class="board-container">
+                    <div id="game-board" class="game-board">
+                        <!-- Generated dynamically -->
+                    </div>
+                    <div class="board-decorations">
+                        <div class="corner-decoration top-left">START</div>
+                        <div class="corner-decoration top-right">&#x1F4B0;</div>
+                        <div class="corner-decoration bottom-left">&#x1F331;</div>
+                        <div class="corner-decoration bottom-right">FREEDOM</div>
+                    </div>
+                </div>
+                
+                <div class="dice-area">
+                    <div id="dice-container" class="dice-container">
+                        <div id="dice" class="dice" onclick="rollDice()">
+                            <div class="dice-face" id="dice-face">
+                                <span class="dot"></span>
+                            </div>
+                        </div>
+                        <p class="dice-instruction" id="dice-instruction">Click to Roll!</p>
+                    </div>
+                    <div id="roll-result" class="roll-result hidden">
+                        <span id="roll-number">6</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Panel - Activity Feed -->
+            <div class="game-panel right-panel">
+                <div class="panel-header">
+                    <h3>&#x1F4DD; Activity</h3>
+                </div>
+                <div id="activity-feed" class="activity-feed">
+                    <div class="activity-item welcome">
+                        <span class="activity-icon">&#x1F3C1;</span>
+                        <span class="activity-text">Game started! Roll the dice to begin your journey to Financial Freedom!</span>
+                    </div>
+                </div>
+                <div class="game-controls">
+                    <button class="control-btn" onclick="toggleSound()" id="sound-btn">
+                        <span class="btn-icon">&#x1F50A;</span>
+                    </button>
+                    <button class="control-btn" onclick="showScreen('main-menu')">
+                        <span class="btn-icon">&#x1F3E0;</span>
+                    </button>
+                    <button class="control-btn" onclick="resetGame()">
+                        <span class="btn-icon">&#x1F504;</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quiz Modal -->
+    <div id="quiz-modal" class="modal hidden">
+        <div class="modal-content quiz-content">
+            <div class="quiz-header">
+                <div class="quiz-category" id="quiz-category">Investment Basics</div>
+                <div class="quiz-timer" id="quiz-timer">
+                    <svg class="timer-svg" viewBox="0 0 36 36">
+                        <path class="timer-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                        <path class="timer-progress" id="timer-progress" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                    </svg>
+                    <span id="timer-text">30</span>
+                </div>
+            </div>
+            <div class="quiz-body">
+                <p class="quiz-question" id="quiz-question">What is compound interest?</p>
+                <div class="quiz-options" id="quiz-options">
+                    <!-- Generated dynamically -->
+                </div>
+            </div>
+            <div class="quiz-footer">
+                <div class="quiz-hint" id="quiz-hint">
+                    <span class="hint-icon">&#x1F4A1;</span>
+                    <span class="hint-text">Think about how money grows over time...</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Result Modal -->
+    <div id="result-modal" class="modal hidden">
+        <div class="modal-content result-content">
+            <div id="result-icon" class="result-icon">&#x2705;</div>
+            <h2 id="result-title">Correct!</h2>
+            <p id="result-message">Great financial knowledge!</p>
+            <div id="result-explanation" class="result-explanation">
+                <!-- Explanation here -->
+            </div>
+            <div id="result-reward" class="result-reward">
+                <span class="reward-icon">&#x1F4B0;</span>
+                <span class="reward-text">+$500 to your portfolio!</span>
+            </div>
+            <button class="btn btn-primary" onclick="closeResultModal()">Continue</button>
+        </div>
+    </div>
+
+    <!-- Win Modal -->
+    <div id="win-modal" class="modal hidden">
+        <div class="modal-content win-content">
+            <div class="confetti-container">
+                <div class="confetti"></div>
+                <div class="confetti"></div>
+                <div class="confetti"></div>
+                <div class="confetti"></div>
+                <div class="confetti"></div>
+            </div>
+            <div class="trophy-icon">&#x1F3C6;</div>
+            <h2>Financial Freedom Achieved!</h2>
+            <p id="winner-name">Player 1</p>
+            <div class="win-stats">
+                <div class="win-stat">
+                    <span class="win-stat-value" id="final-portfolio">$10,000</span>
+                    <span class="win-stat-label">Final Portfolio</span>
+                </div>
+                <div class="win-stat">
+                    <span class="win-stat-value" id="final-correct">8/10</span>
+                    <span class="win-stat-label">Questions Correct</span>
+                </div>
+                <div class="win-stat">
+                    <span class="win-stat-value" id="final-turns">25</span>
+                    <span class="win-stat-label">Total Turns</span>
+                </div>
+            </div>
+            <div class="win-message">
+                <p>&#x1F31F; You've mastered the path to financial independence! &#x1F31F;</p>
+            </div>
+            <div class="win-buttons">
+                <button class="btn btn-primary" onclick="playAgain()">Play Again</button>
+                <button class="btn btn-secondary" onclick="showScreen('main-menu'); closeWinModal();">Main Menu</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Snake/Ladder Event Modal -->
+    <div id="event-modal" class="modal hidden">
+        <div class="modal-content event-content">
+            <div id="event-icon" class="event-icon">&#x1F4C8;</div>
+            <h2 id="event-title">Investment Success!</h2>
+            <p id="event-description">Your early investment in index funds paid off!</p>
+            <div id="event-movement" class="event-movement">
+                <span class="from-pos">From: 15</span>
+                <span class="arrow">&#x2192;</span>
+                <span class="to-pos">To: 45</span>
+            </div>
+            <div id="event-tip" class="event-tip">
+                <span class="tip-icon">&#x1F4A1;</span>
+                <span class="tip-text">Tip: Starting to invest early gives your money more time to grow through compound interest.</span>
+            </div>
+            <button class="btn btn-primary" onclick="closeEventModal()">Continue</button>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
